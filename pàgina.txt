@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aleppo — Indumentaria femenina</title>
+<meta name="description" content="Aleppo. Indumentaria femenina clásica y delicada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     PALETA DE COLORES — cambiá estos valores para ajustar el look
+     ============================================================ */
+  :root{
+    --cream:   #FCF7F2;   /* fondo principal */
+    --blush:   #EEE2D9;   /* superficies suaves, tarjetas */
+    --rose:    #B96C6F;   /* acento principal (botones, links) */
+    --rose-dark:#925459;  /* hover del acento */
+    --gold:    #A17A45;   /* detalles, precios */
+    --ink:     #2F2623;   /* texto principal */
+    --ink-soft:#6D5E58;   /* texto secundario */
+    --line:    #E8DAD2;   /* líneas divisorias */
+    --white:   #FFFFFF;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+  }
+  h1,h2,h3, .display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* --- flourish (elemento firma: una línea con curva delicada) --- */
+  .flourish{ width:64px; height:14px; margin:14px auto 0; opacity:0.75; }
+  .flourish path{ fill:none; stroke:var(--gold); stroke-width:1.3; }
+  .flourish.left{ margin:14px 0 0; }
+
+  /* ================= HEADER ================= */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,246,241,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 32px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Cormorant Garamond', serif;
+    font-size:26px; font-weight:600; letter-spacing:0.14em;
+  }
+  .logo .mono{
+    width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-size:15px; letter-spacing:0;
+  }
+  .nav-links{ display:flex; gap:32px; font-size:14px; letter-spacing:0.05em; }
+  .nav-links a{ position:relative; padding-bottom:4px; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--rose); transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .cart-btn{
+    position:relative; display:flex; align-items:center; gap:8px;
+    font-size:14px; letter-spacing:0.04em;
+  }
+  .cart-count{
+    background:var(--rose); color:var(--white);
+    font-size:11px; min-width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    padding:0 4px;
+  }
+
+  /* ================= HERO ================= */
+  .hero{
+    padding:96px 32px 80px;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(242,221,214,0.6), transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(176,141,87,0.12), transparent 50%);
+  }
+  .hero .eyebrow{
+    font-size:12px; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--rose-dark); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 68px);
+    font-style:italic;
+    max-width:820px; margin:0 auto; line-height:1.15;
+  }
+  .hero p{
+    max-width:480px; margin:22px auto 34px; color:var(--ink-soft); font-size:16px;
+  }
+  .btn{
+    display:inline-block; padding:14px 34px;
+    border:1px solid var(--ink); border-radius:2px;
+    font-size:13px; letter-spacing:0.12em; text-transform:uppercase;
+    transition:all .25s ease;
+  }
+  .btn:hover{ background:var(--ink); color:var(--white); }
+  .btn-solid{
+    background:var(--rose); border-color:var(--rose); color:var(--white);
+  }
+  .btn-solid:hover{ background:var(--rose-dark); border-color:var(--rose-dark); }
+
+  /* ================= SECTION HEADERS ================= */
+  .section-head{ text-align:center; margin-bottom:56px; }
+  .section-head h2{ font-size:38px; font-style:italic; }
+  .section-head span{
+    font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:var(--rose-dark);
+  }
+
+  /* ================= CATÁLOGO ================= */
+  .catalog{ padding:100px 0 90px; }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:36px 28px;
+  }
+  .card{ text-align:left; }
+  .card-media{
+    aspect-ratio:3/4; border-radius:4px; overflow:hidden; position:relative;
+    margin-bottom:16px; cursor:pointer;
+  }
+  .card-media .tag{
+    position:absolute; top:12px; left:12px;
+    background:var(--white); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
+    padding:5px 10px; border-radius:2px; color:var(--rose-dark);
+  }
+  .card h3{ font-size:19px; font-weight:500; }
+  .card .price{
+    color:var(--gold); font-size:15px; margin-top:4px; letter-spacing:0.02em;
+  }
+  .card .add-btn{
+    margin-top:12px; font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--rose-dark); border-bottom:1px solid var(--rose);
+    padding-bottom:2px; display:inline-block;
+  }
+  .card .add-btn:hover{ color:var(--ink); border-color:var(--ink); }
+
+  /* placeholder de imagen de producto (reemplazar por foto real) */
+  .ph{
+    width:100%; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .ph svg{ width:38%; opacity:0.55; }
+
+  /* ================= FOOTER ================= */
+  footer{
+    border-top:1px solid var(--line); padding:56px 32px 40px; margin-top:60px;
+  }
+  .footer-inner{
+    max-width:1180px; margin:0 auto; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:32px; align-items:center;
+  }
+  .footer-inner p{ font-size:13px; color:var(--ink-soft); }
+  .footer-links{ display:flex; gap:24px; font-size:13px; }
+
+  /* ================= CARRITO (drawer) ================= */
+  .overlay{
+    position:fixed; inset:0; background:rgba(59,50,46,0.35);
+    opacity:0; pointer-events:none; transition:opacity .3s ease; z-index:90;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(420px, 92vw);
+    background:var(--cream); z-index:100;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column;
+    box-shadow:-8px 0 30px rgba(0,0,0,0.08);
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    padding:26px 28px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-head h3{ font-size:22px; font-style:italic; }
+  .close-btn{ font-size:22px; line-height:1; color:var(--ink-soft); }
+  .drawer-items{ flex:1; overflow-y:auto; padding:20px 28px; }
+  .empty-cart{ text-align:center; color:var(--ink-soft); font-size:14px; margin-top:60px; }
+
+  .cart-item{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-item .ph{ width:64px; height:80px; border-radius:3px; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info h4{ font-size:15px; font-weight:500; }
+  .cart-item-info .price{ color:var(--gold); font-size:13px; margin-top:2px; }
+  .qty-row{ display:flex; align-items:center; gap:10px; margin-top:8px; }
+  .qty-row button{
+    width:22px; height:22px; border:1px solid var(--line); border-radius:50%;
+    font-size:13px; display:flex; align-items:center; justify-content:center;
+  }
+  .qty-row span{ font-size:13px; min-width:14px; text-align:center; }
+  .remove-btn{ font-size:11px; color:var(--ink-soft); text-decoration:underline; margin-top:6px; }
+
+  .drawer-foot{ padding:24px 28px 30px; border-top:1px solid var(--line); }
+  .subtotal-row{
+    display:flex; justify-content:space-between; font-size:15px; margin-bottom:18px;
+  }
+  .subtotal-row .amount{ font-family:'Cormorant Garamond', serif; font-size:22px; color:var(--gold); }
+  .checkout-btn{ width:100%; text-align:center; }
+  .checkout-btn:disabled{ opacity:0.5; cursor:not-allowed; }
+  .checkout-note{ font-size:11px; color:var(--ink-soft); text-align:center; margin-top:12px; }
+
+  @media(max-width:640px){
+    .nav-links{ display:none; }
+    .hero{ padding:72px 24px 60px; }
+    .wrap{ padding:0 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="logo"><span class="mono">A</span> Aleppo</a>
+    <nav class="nav-links">
+      <a href="#coleccion">Colección</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="cart-btn" id="cart-toggle" aria-label="Abrir carrito">
+      Carrito <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <span class="eyebrow">Nueva colección</span>
+  <h1>Prendas con carácter clásico,<br>pensadas para durar.</h1>
+  <p>Diseños delicados en tonos suaves, hechos para acompañar cada día con elegancia simple.</p>
+  <a href="#coleccion" class="btn btn-solid">Ver colección</a>
+</section>
+
+<section class="catalog wrap" id="coleccion">
+  <div class="section-head">
+    <span>Selección</span>
+    <h2>La colección</h2>
+  </div>
+  <div class="grid" id="product-grid"></div>
+</section>
+
+<footer id="contacto">
+  <div class="footer-inner">
+    <p>© 2026 Aleppo. Hecho con cariño.</p>
+    <div class="footer-links">
+      <a href="#" id="wsp-link">WhatsApp</a>
+      <a href="#">Instagram</a>
+      <a href="#">Envíos y devoluciones</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CARRITO ===== -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Tu carrito</h3>
+    <button class="close-btn" id="drawer-close" aria-label="Cerrar carrito">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawer-items"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row">
+      <span>Subtotal</span>
+      <span class="amount" id="subtotal">$0</span>
+    </div>
+    <button class="btn btn-solid checkout-btn" id="checkout-btn" disabled>Pagar con Mercado Pago</button>
+    <p class="checkout-note">Pago 100% seguro procesado por Mercado Pago.</p>
+  </div>
+</aside>
+
+<script>
+/* ============================================================
+   PRODUCTOS
+   Para agregar, editar o quitar prendas, modificá esta lista.
+   - id: único, no repetir
+   - name: nombre del producto
+   - price: precio en pesos (número, sin puntos ni comas)
+   - tag: etiqueta chica (ej: "Nuevo", "Últimas unidades") o "" para ninguna
+   - color: color de fondo del placeholder (cambiar por <img src="foto.jpg">
+     dentro de renderProducts() cuando tengas fotos reales)
+   ============================================================ */
+const PRODUCTS = [
+  { id: 1, name: "Vestido Lino Camila",      price: 42000, tag: "Nuevo",  color: "#F2DDD6" },
+  { id: 2, name: "Blusa Seda Valentina",     price: 28500, tag: "",       color: "#EAD9CE" },
+  { id: 3, name: "Falda Plisada Sofía",      price: 31000, tag: "",       color: "#E6D6D9" },
+  { id: 4, name: "Conjunto Malena",          price: 53000, tag: "Nuevo",  color: "#F0E2D6" },
+  { id: 5, name: "Blazer Clásico Antonia",   price: 61500, tag: "",       color: "#E3D3C9" },
+  { id: 6, name: "Vestido Midi Renata",      price: 47000, tag: "Últimas unidades", color: "#EFDCD1" },
+];
+
+/* Número de WhatsApp para consultas (formato: código país + número, sin +) */
+const 2224462812 = "5491100000000";
+
+let cart = []; // { id, qty }
+
+function formatPrice(n){
+  return "$" + n.toLocaleString("es-AR");
+}
+
+function leafSVG(){
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 15 C70 25, 78 45, 60 65 C50 75, 35 80, 25 75 C35 60, 30 40, 50 15Z"
+      fill="none" stroke="#B08D57" stroke-width="1.4"/>
+    <line x1="50" y1="15" x2="35" y2="72" stroke="#B08D57" stroke-width="1"/>
+  </svg>`;
+}
+
+function renderProducts(){
+  const grid = document.getElementById("product-grid");
+  grid.innerHTML = PRODUCTS.map(p => `
+    <div class="card">
+      <div class="card-media" style="background:${p.color}">
+        ${p.tag ? `<span class="tag">${p.tag}</span>` : ""}
+        <div class="ph">${leafSVG()}</div>
+      </div>
+      <h3>${p.name}</h3>
+      <div class="price">${formatPrice(p.price)}</div>
+      <button class="add-btn" onclick="addToCart(${p.id})">Agregar al carrito</button>
+    </div>
+  `).join("");
+}
+
+function addToCart(id){
+  const item = cart.find(i => i.id === id);
+  if(item){ item.qty++; } else { cart.push({ id, qty: 1 }); }
+  renderCart();
+  openDrawer();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(i => i.id === id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0){ cart = cart.filter(i => i.id !== id); }
+  renderCart();
+}
+
+function removeItem(id){
+  cart = cart.filter(i => i.id !== id);
+  renderCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum, i) => {
+    const p = PRODUCTS.find(p => p.id === i.id);
+    return sum + (p ? p.price * i.qty : 0);
+  }, 0);
+}
+
+function renderCart(){
+  const itemsEl = document.getElementById("drawer-items");
+  const countEl = document.getElementById("cart-count");
+  const subtotalEl = document.getElementById("subtotal");
+  const checkoutBtn = document.getElementById("checkout-btn");
+
+  const totalQty = cart.reduce((s,i) => s + i.qty, 0);
+  countEl.textContent = totalQty;
+
+  if(cart.length === 0){
+    itemsEl.innerHTML = `<p class="empty-cart">Tu carrito está vacío</p>`;
+    checkoutBtn.disabled = true;
+  } else {
+    itemsEl.innerHTML = cart.map(i => {
+      const p = PRODUCTS.find(p => p.id === i.id);
+      return `
+        <div class="cart-item">
+          <div class="ph" style="background:${p.color}">${leafSVG()}</div>
+          <div class="cart-item-info">
+            <h4>${p.name}</h4>
+            <div class="price">${formatPrice(p.price)}</div>
+            <div class="qty-row">
+              <button onclick="changeQty(${p.id}, -1)">−</button>
+              <span>${i.qty}</span>
+              <button onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+            <div class="remove-btn" onclick="removeItem(${p.id})">Quitar</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    checkoutBtn.disabled = false;
+  }
+  subtotalEl.textContent = formatPrice(cartTotal());
+}
+
+function openDrawer(){
+  document.getElementById("drawer").classList.add("open");
+  document.getElementById("overlay").classList.add("open");
+}
+function closeDrawer(){
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("overlay").classList.remove("open");
+}
+
+document.getElementById("cart-toggle").addEventListener("click", openDrawer);
+document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+document.getElementById("overlay").addEventListener("click", closeDrawer);
+
+document.getElementById("wsp-link").href =
+  `https://wa.me/${2224462812}?text=${encodeURIComponent("Hola! Quería hacer una consulta sobre un producto de Aleppo.")}`;
+
+/* ============================================================
+   CHECKOUT — llama a la función serverless /api/create-preference
+   que crea el link de pago de Mercado Pago de forma segura.
+   Esto SOLO funciona una vez desplegado en Vercel (ver README).
+   ============================================================ */
+document.getElementById("checkout-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("checkout-btn");
+  btn.disabled = true;
+  btn.textContent = "Procesando...";
+
+  const items = cart.map(i => {
+    const p = PRODUCTS.find(p => p.id === i.id);
+    return { title: p.name, quantity: i.qty, unit_price: p.price };
+  });
+
+  try{
+    const res = await fetch("/api/create-preference", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items })
+    });
+    const data = await res.json();
+    if(data.init_point){
+      window.location.href = data.init_point;
+    } else {
+      throw new Error(data.error || "No se pudo iniciar el pago");
+    }
+  } catch(err){
+    alert("Todavía no está conectado Mercado Pago. Seguí los pasos del README para activarlo.");
+    btn.disabled = false;
+    btn.textContent = "Pagar con Mercado Pago";
+  }
+});
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
